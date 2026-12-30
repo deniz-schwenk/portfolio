@@ -1,0 +1,63 @@
+/* CV-Grafik im Werdegang: bleibt beim Scrollen stehen und baut sich Segment für Segment auf.
+   Farben und Schriften kommen aus site-plate.css (--ink, --spot, --paper, --fx, --fs). */
+
+.cv-buehne { position:relative; height:440vh; margin:0 0 clamp(2.5rem,6vw,5rem); border-top:1px solid var(--ink) }
+.cv-fest { position:sticky; top:var(--cv-oben,3rem); height:calc(100vh - var(--cv-oben,3rem) - 34px);
+           display:grid; grid-template-columns:minmax(0,5fr) minmax(0,4fr); grid-template-rows:minmax(0,1fr); gap:clamp(1rem,3vw,3.5rem);
+           align-items:center; box-sizing:border-box; padding:clamp(.8rem,2.2vh,1.8rem) 0 }
+@supports (height:100svh) { .cv-fest { height:calc(100svh - var(--cv-oben,3rem) - 34px) } }
+
+/* ── Legende links: Jahr, Ort, was gerade läuft ── */
+.cv-legende { align-self:center; min-width:0 }
+.cv-zahl { margin:0; font-size:clamp(4.5rem,13.5vw,12.5rem); font-variant-numeric:tabular-nums; line-height:.8; letter-spacing:-.05em }
+.cv-ort { margin:.35em 0 0; font-family:var(--fs); font-style:italic; font-weight:350; font-size:clamp(1.7rem,3.4vw,3rem); line-height:1; letter-spacing:-.02em }
+.cv-ort:before { content:""; display:inline-block; width:.42em; height:.42em; margin-right:.3em; background:var(--spot); vertical-align:.08em }
+.cv-liste { list-style:none; margin:clamp(1.2rem,2.6vw,2.2rem) 0 0; padding:0; border-top:1px solid var(--ink); min-height:8.5rem }
+.cv-zeile { display:grid; grid-template-columns:minmax(4.6rem,1fr) minmax(0,3fr) auto; gap:.8rem; align-items:baseline;
+            padding:.7rem 0; border-bottom:1px solid var(--line); animation:cv-rein .45s var(--ez) both }
+.cv-zeile .cv-name { font-size:clamp(1.15rem,2vw,1.7rem); text-transform:uppercase; line-height:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.cv-zeile .cv-art { color:var(--ink) }
+.cv-zeile .cv-art:before { content:""; display:inline-block; width:.7em; height:.7em; margin-right:.6em; vertical-align:-.05em; box-sizing:border-box }
+.cv-z-station .cv-art:before { background:var(--spot) }
+.cv-z-bildung .cv-art:before { border:1px solid var(--ink) }
+.cv-z-projekt .cv-art:before { background:var(--ink) }
+@keyframes cv-rein { from { opacity:0; transform:translate3d(0,.7rem,0) } to { opacity:1; transform:none } }
+
+/* ── Bild rechts ── */
+.cv-bild { display:block; width:100%; height:100%; min-height:0; align-self:stretch; overflow:visible }
+.cv-band, .cv-kreis, .cv-projekt { fill:var(--ink) }
+.cv-station { fill:var(--spot) }
+.cv-bildung, .cv-offen { fill:var(--paper); stroke:var(--ink); stroke-width:.7; stroke-linejoin:round }
+.cv-offen { fill:none }
+.cv-bild text { text-anchor:middle; font-family:var(--fx); fill:var(--ink); pointer-events:none }
+.cv-bild .cv-t-jahr { font-size:6.4px; font-weight:600; font-variation-settings:'wdth' 76; letter-spacing:.1em; fill:var(--paper) }
+.cv-bild .cv-t-jahr.cv-auf-papier { fill:var(--ink) }
+.cv-t-feld { font-size:7.4px; font-weight:800; font-variation-settings:'wdth' 112; letter-spacing:-.01em; text-transform:uppercase }
+.cv-bild .cv-t-projekt { fill:var(--spot) }
+.cv-bild .cv-t-ort { font-family:var(--fs); font-size:13.5px; font-style:italic; font-weight:400; fill:var(--paper) }
+
+/* Laufpunkt: zeigt, wo die Zeit gerade steht */
+.cv-kopf { transition:opacity .3s }
+.cv-punkt { fill:var(--spot); stroke:var(--ink); stroke-width:1.4 }
+.cv-puls { fill:none; stroke:var(--ink); stroke-width:.8; transform-box:fill-box; transform-origin:50% 50%; animation:cv-puls 1.8s var(--ez) infinite }
+@keyframes cv-puls { from { transform:scale(.8); opacity:.9 } to { transform:scale(2.6); opacity:0 } }
+
+/* ── schmale Fenster: Legende oben, Bild darunter ── */
+@media (max-width:900px) {
+  .cv-buehne { height:380vh }
+  .cv-fest { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); gap:.6rem; align-items:start; padding:.8rem 0 }
+  .cv-legende { display:grid; grid-template-columns:auto 1fr; column-gap:.9rem; align-items:end }
+  .cv-zahl { font-size:clamp(3rem,15vw,4.6rem) }
+  .cv-ort { margin:0 0 .15em; font-size:1.5rem }
+  .cv-liste { grid-column:1 / -1; margin-top:.6rem; min-height:4.9rem }
+  .cv-zeile { padding:.4rem 0; gap:.6rem }
+  .cv-zeile .cv-name { font-size:1rem }
+}
+
+/* ── weniger Bewegung gewünscht: fertiges Bild ohne Festhalten ── */
+.cv-ruhig { height:auto }
+.cv-ruhig .cv-fest { position:static; height:auto; padding:clamp(1.5rem,4vw,3rem) 0 }
+.cv-ruhig .cv-bild { height:min(86vh,900px) }
+.cv-ruhig .cv-legende { display:none }
+.cv-ruhig .cv-fest { grid-template-columns:1fr }
+.cv-ruhig .cv-kopf, .cv-ruhig .cv-puls { display:none; animation:none }

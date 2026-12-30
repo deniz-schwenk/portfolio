@@ -4,6 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="site-plate.css?v=2026-10-14a">
+<link rel="stylesheet" href="cv-grafik.css?v=2026-12-30a">
 </head>
 <body>
 
@@ -96,6 +97,17 @@
 <section id="path" class="bleed">
   <div class="shead"><span class="cd k" data-de="§ 02 — Werdegang">§ 02 — Path</span><span class="cd" data-de="2004 — heute">2004 — today</span></div>
   <h2 class="stitle xp" data-split data-de="Drei Stationen, ein roter Faden.">Three chapters, same focus.</h2>
+  <!-- CV-Grafik: bleibt stehen und baut sich beim Scrollen auf (cv-grafik.js, cv-grafik.css) -->
+  <div class="cv-buehne" data-cv>
+    <div class="cv-fest">
+      <div class="cv-legende" aria-hidden="true">
+        <p class="cv-zahl xp">2001</p>
+        <p class="cv-ort">berlin</p>
+        <ul class="cv-liste"></ul>
+      </div>
+      <svg class="cv-bild" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img"><title data-de="Werdegang als Zeitband von 2001 bis heute: Berlin, Istanbul, Berlin, mit Ausbildung, Stationen und eigenen Projekten">Career as a timeline band from 2001 to today: Berlin, Istanbul, Berlin, with education, positions and own ventures</title></svg>
+    </div>
+  </div>
   <div class="sked">
     <div class="skrow" data-rv><span class="cd k">2004 — 2011</span><div><h3 class="xp">Art Direction</h3><p class="org">Grey · Ogilvy · Dorland · Rafineri — Istanbul, Berlin</p></div><ul class="tasks"><li data-n="a" data-de="Entwicklung von ATL-Kampagnen">ATL campaign development</li><li data-n="b" data-de="Key-Visual-Gestaltung">Key visual creation</li><li data-n="c" data-de="Film-, TV- &amp; Webproduktion">Film / TV / Web production</li><li data-n="d" data-de="Kunden-Pitches">Client pitches</li></ul></div>
     <div class="skrow" data-rv><span class="cd k">2011 — 2025</span><div><h3 class="xp" data-de="Medienproduktion">Media Production</h3><p class="org">PREMIUM-GRUPPE — POLITICO, WELT, Business Insider</p></div><ul class="tasks"><li data-n="a" data-de="Workflow- &amp; Terminsteuerung">Workflow &amp; deadline control</li><li data-n="b" data-de="Preflight &amp; Farbkontrolle">Preflight &amp; colour QA</li><li data-n="c" data-de="Koordination Redaktion ↔ Technik">Editorial ↔ tech coordination</li><li data-n="d" data-de="CD-Konformität">CD compliance</li></ul></div>
@@ -156,7 +168,34 @@
   <span style="display:flex;gap:.75rem;align-items:center"><span data-pct>0 %</span><button data-raster aria-pressed="false">Raster</button></span>
 </div>
 
+<!-- Daten der CV-Grafik: gleiches Format wie im Generator (cv_grafik.html), von dort übernehmen -->
+<script type="application/json" id="cv-daten">
+{
+  "massstab": 46,
+  "radiusUnten": 160,
+  "richtungen": [-90, -90],
+  "offenAb": 2027,
+  "farben": {"tinte": "#14140F", "akzent": "#C7F000", "papier": "#F5F3EE"},
+  "orte": [{"name": "berlin"}, {"name": "istanbul"}, {"name": "berlin"}],
+  "beginn": "2001-01",
+  "wechsel": ["2004-07", "2009-01"],
+  "ende": "2027-12",
+  "segmente": [
+    {"text": "BTK", "spur": "bildung", "von": "2001-07", "bis": "2004-06"},
+    {"text": "BHT", "spur": "bildung", "von": "2014-07", "bis": "2017-07"},
+    {"text": "Grey", "spur": "station", "von": "2004-07", "bis": "2006-08"},
+    {"text": "Ogilvy", "spur": "station", "von": "2006-09", "bis": "2007-09"},
+    {"text": "Cncpt", "spur": "station", "von": "2007-10", "bis": "2008-03"},
+    {"text": "Rafineri", "spur": "station", "von": "2008-04", "bis": "2008-12"},
+    {"text": "Dorland", "spur": "station", "von": "2009-01", "bis": "2011-02"},
+    {"text": "Premium Gruppe", "spur": "station", "von": "2011-03", "bis": "2025-12"},
+    {"text": "Gistable", "spur": "projekt", "von": "2023-01", "bis": "2025-12"},
+    {"text": "IW", "spur": "projekt", "von": "2026-01", "bis": "2026-12", "name": "Independent Wire"}
+  ]
+}
+</script>
 <script src="motion.js?v=2026-10-14a"></script>
+<script src="cv-grafik.js?v=2026-12-30b"></script>
 <script>
 // Nameplate optical fit: scale to the exact measure, every viewport.
 (function(){
