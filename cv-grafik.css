@@ -42,6 +42,18 @@
 .cv-puls { fill:none; stroke:var(--ink); stroke-width:.8; transform-box:fill-box; transform-origin:50% 50%; animation:cv-puls 1.8s var(--ez) infinite }
 @keyframes cv-puls { from { transform:scale(.8); opacity:.9 } to { transform:scale(2.6); opacity:0 } }
 
+/* ── breite Fenster (Klasse kommt aus cv-grafik.js): Grafik liegend über die ganze Breite, Legende in der freien Ecke oben links.
+      Das Bild steht unten; Größe und linken Rand rechnet CV.passe so, dass es die Legende nicht berührt. ── */
+.cv-liegend .cv-fest { display:block }
+.cv-liegend .cv-legende { position:absolute; left:0; top:clamp(.8rem,2.2vh,1.8rem); width:clamp(24rem,34vw,32rem);
+                          display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1rem; align-items:end }
+.cv-liegend .cv-zahl { font-size:clamp(5rem,8.6vw,8.5rem) }
+.cv-liegend .cv-ort { margin:0 0 .08em; font-size:clamp(1.5rem,2.3vw,2.2rem); white-space:nowrap }
+.cv-liegend .cv-liste { grid-column:1 / -1; margin-top:.9rem; min-height:calc(var(--cv-zeilen,2) * 2.45rem) }
+.cv-liegend .cv-zeile { padding:.5rem 0 }
+.cv-liegend .cv-zeile .cv-name { font-size:clamp(1rem,1.45vw,1.3rem) }
+.cv-liegend .cv-bild { position:absolute; left:0; bottom:clamp(.8rem,2.2vh,1.8rem); width:auto; height:auto }
+
 /* ── schmale Fenster: Legende oben, Bild darunter ── */
 @media (max-width:900px) {
   .cv-buehne { height:380vh }
